@@ -1,0 +1,309 @@
+<div class="preview-container">
+  <div class="action-bar fade-in">
+    <h3>Live Preview</h3>
+    <button class="btn btn-primary" (click)="downloadPdf()" [disabled]="isGenerating">
+      <span *ngIf="!isGenerating">Download PDF</span>
+      <span *ngIf="isGenerating">Generating...</span>
+    </button>
+  </div>
+
+  <div class="responsive-preview-wrapper">
+    <div class="am-invoice-paper" id="invoice-print-area">
+      <div class="invoice-wrapper">
+
+        <!-- Topmost Row -->
+        <div class="top-contact-row">
+          <div style="width: 33%; font-size: 1rem;">GSTIN- 09ABPPI8373J2ZW</div>
+          <div class="tax-invoice-lbl" style="width: 34%; text-align: center;">TAX INVOICE</div>
+          <div class="text-right" style="width: 33%;">
+            Gmail-goodluck8127@gmail.com<br>
+            Mob:- 9838720031, 9936686001
+
+          </div>
+        </div>
+
+        <!-- Company Title -->
+        <div class="company-header">
+          <div class="company-name" style="letter-spacing: 5px;">M/S. GOOD LUCK TYRE</div>
+          <div class="company-desc">Tyre Repairing, Repair Materials & Retreading Materials and General Order
+            Suppliers
+          </div>
+          <div class="company-addr">Bari Dalla, Dist-Sonebhadra (U.P.) 231207</div>
+        </div>
+
+        <!-- Simple Invoice No and Date -->
+        <!-- Simple Invoice No and Date -->
+        <div class="inv-header-row">
+          <table class="layout-table">
+            <tr>
+              <td class="lbl" style="width: 110px;">INVOICE No. :</td>
+              <td class="val" style="width: 150px;">{{ invoice.invoiceNumber }}</td>
+              <td style="width: auto;"></td>
+              <td class="lbl" style="width: 60px;">Date :</td>
+              <td class="val" style="width: 150px;">{{ invoice.date ? (invoice.date | date:'dd/MM/yyyy') : '' }}</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Parties Table -->
+        <table class="parties-table">
+          <tr>
+            <td style="padding: 0px; border: 1px solid #000; vertical-align: top;">
+              <div class="bold"
+                style="background: #f5f5f5; font-size: 0.9rem; padding: 5px; border-bottom: 1px solid #000;">
+                Details of
+                Receiver (Bill to)</div>
+              <table class="inner-form-table">
+                <tr>
+                  <td class="lbl">Name</td>
+                  <td class="colon">:</td>
+                  <td class="val party-name" colspan="4">{{ invoice.billTo.name }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Address</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.billTo.address }}</td>
+                </tr>
+
+                <tr>
+                  <td class="lbl">District</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{invoice.billTo.district }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Mobile</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.billTo.mob }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">GSTIN</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.billTo.gstin }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">State</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.billTo.state }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Code</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.billTo.code }}</td>
+                </tr>
+              </table>
+            </td>
+            <td style="padding: 0px; border: 1px solid #000; vertical-align: top;">
+              <div class="bold"
+                style="background: #f5f5f5; font-size: 0.9rem; padding: 5px 5px; border-bottom: 1px solid #000;">
+                Details of
+                Consignee (Shipped to)</div>
+              <table class="inner-form-table">
+                <tr>
+                  <td class="lbl">Name</td>
+                  <td class="colon">:</td>
+                  <td class="val party-name" colspan="4">{{ invoice.shipTo.name }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Address</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.shipTo.address }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">District</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{invoice.shipTo.district }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Mobile</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.shipTo.mob }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">GSTIN</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.shipTo.gstin }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">State</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.shipTo.state }}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Code</td>
+                  <td class="colon">:</td>
+                  <td class="val" colspan="4">{{ invoice.shipTo.code }}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Items Section (Flex Grow) -->
+        <div class="items-container">
+          <!-- Constant Grid Lines for professional stable borders even when zoomed -->
+          <div class="grid-line" style="left: 8%;"></div>
+          <div class="grid-line" style="left: 43%;"></div>
+          <div class="grid-line" style="left: 55%;"></div>
+          <div class="grid-line" style="left: 65%;"></div>
+          <div class="grid-line" style="left: 78%;"></div>
+
+          <table class="items-table" style="border-bottom: none;">
+            <colgroup>
+              <col style="width: 8%;">
+              <col style="width: 35%;">
+              <col style="width: 12%;">
+              <col style="width: 10%;">
+              <col style="width: 13%;">
+              <col style="width: 22%;">
+            </colgroup>
+            <thead class="items-header">
+              <tr>
+                <th class="text-center" style="background: #f5f5f5; vertical-align: middle;">Sl. No.</th>
+                <th class="text-center" style="background: #f5f5f5; vertical-align: middle;">Description of Goods</th>
+                <th class="text-center" style="background: #f5f5f5; vertical-align: middle;">HSNCode</th>
+                <th class="text-center" style="background: #f5f5f5; vertical-align: middle;">Qty</th>
+                <th class="text-center" style="background: #f5f5f5; vertical-align: middle;">Rate</th>
+                <th class="text-center" style="background: #f5f5f5; vertical-align: middle;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Items List -->
+              <tr *ngFor="let item of invoice.items; let i = index" class="val-row">
+                <td class="text-center" style="vertical-align: middle;">{{ i + 1 }}</td>
+                <td style="vertical-align: middle;">{{ item.description }}</td>
+                <td class="text-center" style="vertical-align: middle;">{{ item.hsnCode }}</td>
+                <td class="text-center" style="vertical-align: middle;">{{ item.qty }} {{ item.qtyUnit }}</td>
+                <td class="text-right" style="padding-right: 4px; vertical-align: middle;">{{ item.rate ? (item.rate |
+                  number:'1.2-2') : '0.00' }}{{
+                  item.rateUnit ? '/' + item.rateUnit : '' }}</td>
+                <td class="text-right" style="padding-right: 4px; vertical-align: middle;">{{ (item.amount || 0) |
+                  number:'1.2-2'
+                  }}
+                </td>
+              </tr>
+              <!-- Spacer to push footer to bottom securely without collapsing headers & keeping borders -->
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Footer calculations matching corresponding grid positions -->
+        <table class="footer-table items-table" style="border-top: 1px solid #000;">
+          <colgroup>
+            <col style="width: 43%;"> <!-- Spans Sl No + Desc -->
+            <col style="width: 35%;"> <!-- Spans HSN + Qty + Rate -->
+            <col style="width: 22%;"> <!-- Spans Amt -->
+          </colgroup>
+          <tbody>
+            <tr>
+              <!-- Master Left Cell: removed display:flex from td to restore rowspan -->
+              <td style="padding: 0; vertical-align: top; border-bottom: none;" rowspan="8">
+                <div class="footer-left-content">
+                  <div class="transporter-block" style="padding: 0px; border-bottom: 1.5px solid #000;">
+                    <table class="inner-form-table">
+                      <tr>
+                        <td class="lbl" style="width: 130px;">Name of Transpoter</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.transportMode }}</td>
+                      </tr>
+                      <tr>
+                        <td class="lbl" style="width: 130px;">Vehicle No</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.vehicleNumber }}</td>
+                      </tr>
+                      <tr>
+                        <td class="lbl" style="width: 130px;">Place of Supply</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.placeOfSupply }}</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="rupee-words-block" style="border-top: none;">
+                    <div class="bold" style="margin-bottom: 2px;">Rupee In Words:</div>
+                    <div class="bold" style="font-size: 0.95rem;">{{ invoice.amountInWords }}</div>
+                  </div>
+                  <div class="bank-block" style="padding: 0;">
+                    <div class="bold bank-detail-header">Bank Detail:</div>
+                    <table class="inner-form-table">
+                      <tr>
+                        <td class="lbl" style="width: 80px;">A/C Name</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.bankName }}</td>
+                      </tr>
+                      <tr>
+                        <td class="lbl" style="width: 80px;">A/C No.</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.bankAcNo }}</td>
+                      </tr>
+                      <tr>
+                        <td class="lbl" style="width: 80px;">Bank</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.bankBranch }}</td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid #000;">
+                        <td class="lbl" style="width: 80px;">IFSC</td>
+                        <td class="colon">:</td>
+                        <td class="val">{{ invoice.bankIfsc }}</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="terms-block text-muted">
+                    1. All disputes Subject to Sonebhadra Jurisdiction only.<br>
+                    2. Goods once supplied will neither be exchanged not taken back.<br>
+                    3. E.&.O.E.
+                  </div>
+                </div>
+              </td>
+
+              <!-- Master Right Cells (8 calculation rows) -->
+              <td class="bold text-center" style="border-top: 1px solid #000; padding: 4px; background: #f5f5f5;">
+                Sub Total
+              </td>
+              <td class="bold text-right" style="border-top: 1px solid #000; padding-right: 4px;">{{
+                invoice.totalTaxableValue |
+                number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td class="bold text-center" style="padding: 4px;">CGST@ {{ invoice.cgstRate }}%</td>
+              <td class="text-right" style="padding-right: 4px;">{{ (invoice.totalCgstAmount || 0) |
+                number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td class="bold text-center" style="padding: 4px;">SGST@ {{ invoice.sgstRate }}%</td>
+              <td class="text-right" style="padding-right: 4px;">{{ (invoice.totalSgstAmount || 0) |
+                number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td class="bold text-center" style="padding: 4px;">IGST@ {{ invoice.igstRate }}%</td>
+              <td class="text-right" style="padding-right: 4px;">{{ (invoice.totalIgstAmount || 0) |
+                number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td class="bold text-center" style="padding: 4px;">Total</td>
+              <td class="bold text-right" style="padding-right: 4px;">{{ invoice.grandTotal | number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td class="bold text-center" style="padding: 4px;">Other Charges</td>
+              <td class="text-right" style="padding-right: 4px;"></td>
+            </tr>
+
+            <tr>
+              <td class="bold text-center" style="padding: 4px; background: #f5f5f5;">Grand Total</td>
+              <td class="bold text-right" style="padding-right: 4px;">{{ invoice.grandTotal | number:'1.2-2' }}</td>
+            </tr>
+            <!-- 9th row spans 2 columns for signature -->
+            <tr>
+              <td colspan="2"
+                style="vertical-align: bottom; border-bottom: none; border-left: 1px solid #000; border-top: 1px solid #000; padding: 0;">
+                <div class="signature-block">
+                  <div class="signature-company">For M/s. Good Luck Tyre</div>
+                  <div class="bold" style="color: #333;">Authorised Signatory</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>

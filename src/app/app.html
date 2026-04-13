@@ -1,0 +1,99 @@
+<div class="app-layout">
+  <header class="app-header" *ngIf="isLoggedIn">
+    <div class="container header-container">
+      <div class="logo">✨ Smart Billing</div>
+      <nav class="header-tabs">
+        <a href="javascript:void(0)" class="tab" [class.active]="currentTab === 'new'" (click)="setTab('new')">New Bill</a>
+        <a href="javascript:void(0)" class="tab" [class.active]="currentTab === 'history'" (click)="setTab('history')">History</a>
+        <a href="javascript:void(0)" class="tab" (click)="logout()">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Login Screen -->
+  <div *ngIf="!isLoggedIn" class="container" style="display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+    <div class="premium-card fade-in" style="text-align: center; max-width: 400px; width: 100%;">
+      <h2 style="margin-bottom: 2rem;">✨ Smart Billing</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Please login to continue and save your billing history.</p>
+      <button class="btn btn-primary" (click)="login()" style="width: 100%;">Login with Google</button>
+    </div>
+  </div>
+
+  <!-- Main App area -->
+  <main class="container" *ngIf="isLoggedIn">
+    <!-- New Bill Tab -->
+    <div class="main-content" *ngIf="currentTab === 'new'">
+      <div class="form-section fade-in">
+        <app-billing-form></app-billing-form>
+      </div>
+      <div class="preview-section fade-in" style="animation-delay: 0.2s;">
+        <app-invoice-preview></app-invoice-preview>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div *ngIf="currentTab === 'history'" class="history-section fade-in premium-card" style="margin-bottom: 0; border: none; border-radius: 0;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="margin: 0;">Invoice History</h2>
+      </div>
+      <div class="table-container">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: center; width: 40px;">#</th>
+              <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: left;">Date</th>
+              <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: left;">Invoice No</th>
+              <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: left;">Customer</th>
+              <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: right;">Total Amount</th>
+              <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of historyData; let i = index" style="border-bottom: 1px solid #eee;">
+              <td style="padding: 10px; text-align: center; color: #888;">{{ i + 1 }}</td>
+              <td style="padding: 10px;">{{ item.date | date:'medium' }}</td>
+              <td style="padding: 10px;"><strong>#{{ item.invoiceNo }}</strong></td>
+              <td style="padding: 10px;">{{ item.invoiceData?.billTo?.name || 'Unknown' }}</td>
+              <td style="padding: 10px; text-align: right; color: var(--primary-color);"><strong>{{ item.amount | currency:'INR':'symbol':'1.2-2' }}</strong></td>
+              <td style="padding: 10px; text-align: right;">
+                <button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.8rem; border-radius: 4px; margin-right: 5px;" (click)="viewHistoryDetails(item)">View Details</button>
+                <button *ngIf="item.id" class="btn" style="background: #dc3545; color: white; border: none; padding: 0.2rem 0.5rem; font-size: 0.8rem; border-radius: 4px;" (click)="triggerDelete(item.id)">Delete</button>
+              </td>
+            </tr>
+            <tr *ngIf="historyData.length === 0">
+              <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">No history found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Global Toast Container -->
+<div class="toast-container" *ngIf="toastMessage">
+  <div class="toast-content">{{ toastMessage }}</div>
+</div>
+
+<!-- Custom Confirmation Modal for Deletion -->
+<div class="custom-modal-overlay" *ngIf="deletingHistoryId">
+  <div class="custom-modal-content fade-in">
+    <h3 style="margin-top: 0; color: #dc3545;">⚠️ Delete Invoice</h3>
+    <p style="margin-bottom: 1.5rem; color: #555;">Are you sure you want to delete this invoice? This action cannot be undone.</p>
+    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+      <button class="btn btn-outline" style="border: 1px solid #ccc; color: #333;" (click)="cancelDelete()">Cancel</button>
+      <button class="btn" style="background: #dc3545; color: white; border: none;" (click)="executeDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- History Detail Dedicated Modal -->
+<div class="custom-modal-overlay" *ngIf="viewingHistoryItem" style="padding: 2rem;">
+  <div class="custom-modal-content fade-in" style="width: 100%; max-width: 900px; height: 90vh; overflow-y: auto; position: relative;">
+    <button class="btn" style="position: absolute; top: 1rem; right: 1rem; background: #dc3545; color: white; border: none; z-index: 10;" (click)="closeHistoryDetails()">Close Viewer</button>
+    
+    <h3 style="margin-top: 0; color: #333; margin-bottom: 1rem;">Looking at Invoice #{{ viewingHistoryItem.invoiceNo }}</h3>
+    <!-- Render completely independent read-only instance of InvoicePreview -->
+    <app-invoice-preview [historicalData]="viewingHistoryItem.invoiceData" [isHistoryView]="true"></app-invoice-preview>
+  </div>
+</div>
